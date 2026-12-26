@@ -1,0 +1,262 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://greenroom.events/spec/v0.1/public-snapshot.schema.json",
+  "title": "Greenroom Open Event Spec v0.1 — Public Snapshot",
+  "description": "Strict allowlisted public event snapshot compiled by Lift the Curtain. No Team Only or Finance Only fields are permitted anywhere in this schema.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec_version",
+    "generated_at",
+    "event",
+    "theme",
+    "sections"
+  ],
+  "properties": {
+    "spec_version": {
+      "type": "string",
+      "const": "0.1"
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "locale": {
+      "type": "string",
+      "default": "en"
+    },
+    "event": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["id", "slug", "name", "stage"],
+      "properties": {
+        "id": { "type": "string" },
+        "slug": { "type": "string" },
+        "name": { "type": "string" },
+        "tagline": { "type": "string" },
+        "description": { "type": "string" },
+        "stage": {
+          "type": "string",
+          "enum": ["planning", "ready", "live", "wrapped", "archived"]
+        },
+        "starts_at": { "type": "string" },
+        "ends_at": { "type": "string" },
+        "timezone": { "type": "string" },
+        "venue_name": { "type": "string" },
+        "venue_address": { "type": "string" },
+        "city": { "type": "string" },
+        "banner_url": { "type": "string" },
+        "currency": { "type": "string" },
+        "external_links": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "discord": { "type": "string" },
+            "devpost": { "type": "string" },
+            "luma": { "type": "string" },
+            "calendar_ics": { "type": "string" },
+            "website": { "type": "string" }
+          }
+        },
+        "parent_event_slug": { "type": "string" },
+        "child_events": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["slug", "name"],
+            "properties": {
+              "slug": { "type": "string" },
+              "name": { "type": "string" },
+              "starts_at": { "type": "string" },
+              "stage": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "theme": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["preset", "accent_color"],
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": ["clean", "vibrant", "minimal"]
+        },
+        "accent_color": { "type": "string" },
+        "custom_domain": { "type": "string" },
+        "og_title": { "type": "string" },
+        "og_subtitle": { "type": "string" }
+      }
+    },
+    "sections": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "show_about",
+        "show_venue",
+        "show_schedule",
+        "show_hosts",
+        "show_docs",
+        "show_announcements",
+        "show_budget",
+        "show_sponsors",
+        "show_rsvp"
+      ],
+      "properties": {
+        "show_about": { "type": "boolean" },
+        "show_venue": { "type": "boolean" },
+        "show_schedule": { "type": "boolean" },
+        "show_hosts": { "type": "boolean" },
+        "show_docs": { "type": "boolean" },
+        "show_announcements": { "type": "boolean" },
+        "show_budget": { "type": "boolean" },
+        "show_sponsors": { "type": "boolean" },
+        "show_rsvp": { "type": "boolean" }
+      }
+    },
+    "schedule": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "starts_at", "duration_minutes"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "public_description": { "type": "string" },
+          "room": { "type": "string" },
+          "track": { "type": "string" },
+          "speaker": { "type": "string" },
+          "starts_at": { "type": "string" },
+          "ends_at": { "type": "string" },
+          "duration_minutes": { "type": "integer", "minimum": 1 },
+          "status": { "type": "string" }
+        }
+      }
+    },
+    "hosts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["display_name", "role_label"],
+        "properties": {
+          "display_name": { "type": "string" },
+          "role_label": { "type": "string" },
+          "bio": { "type": "string" }
+        }
+      }
+    },
+    "public_docs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "folder", "body_markdown", "updated_at"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "folder": { "type": "string" },
+          "body_markdown": { "type": "string" },
+          "updated_at": { "type": "string" }
+        }
+      }
+    },
+    "announcements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "title", "body", "published_at"],
+        "properties": {
+          "id": { "type": "string" },
+          "title": { "type": "string" },
+          "body": { "type": "string" },
+          "published_at": { "type": "string" }
+        }
+      }
+    },
+    "transparent_budget": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "currency": { "type": "string" },
+        "total_budget_cents": { "type": "integer" },
+        "total_spent_cents": { "type": "integer" },
+        "buckets": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["name", "allocated_cents", "spent_cents"],
+            "properties": {
+              "name": { "type": "string" },
+              "allocated_cents": { "type": "integer" },
+              "spent_cents": { "type": "integer" }
+            }
+          }
+        },
+        "sanitized_entries": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["category", "merchant", "amount_cents", "currency", "memo", "date"],
+            "properties": {
+              "category": { "type": "string" },
+              "merchant": { "type": "string" },
+              "amount_cents": { "type": "integer" },
+              "currency": { "type": "string" },
+              "memo": { "type": "string" },
+              "date": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "sponsors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "tier"],
+        "properties": {
+          "name": { "type": "string" },
+          "tier": { "type": "string" },
+          "website": { "type": "string" },
+          "logo_url": { "type": "string" },
+          "tagline": { "type": "string" }
+        }
+      }
+    },
+    "registration": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "capacity": { "type": "integer" },
+        "registered_count": { "type": "integer" },
+        "require_approval": { "type": "boolean" },
+        "allow_waitlist": { "type": "boolean" },
+        "require_guardian_consent_for_minors": { "type": "boolean" },
+        "ticket_tiers": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "price_cents", "currency"],
+            "properties": {
+              "id": { "type": "string" },
+              "name": { "type": "string" },
+              "price_cents": { "type": "integer" },
+              "currency": { "type": "string" },
+              "quantity": { "type": "integer" }
+            }
+          }
+        }
+      }
+    }
+  }
+}
